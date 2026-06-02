@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aditya Wankhede - Data Analyst & CS Student Portfolio. A futuristic, Netflix-style cinematic showcase of data science, SQL databases, Power BI dashboards, and Python development.">
+    <meta name="keywords" content="Aditya Wankhede, Data Analyst, Data Science, Python, SQL, Power BI, Portfolio, Sci-Fi Portfolio, Netflix Portfolio">
+    <meta name="author" content="Aditya Wankhede">
+    
+    <!-- SEO Meta Tags for Social Sharing -->
+    <meta property="og:title" content="Aditya Wankhede | Data Analyst Portfolio">
+    <meta property="og:description" content="Explore Aditya Wankhede's cinematic Data Science portfolio. Features interactive SQL terminals and skill telemetry.">
+    <meta property="og:type" content="website">
+    
+    <title>ADITYAFLIX | Aditya Wankhede - Data Analytics & CS Portfolio</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sound Effects Toggle (Optional/Silent by default) -->
+    <div class="sound-control" id="soundControl" title="Toggle Sci-Fi SFX">
+        <i class="fa-solid fa-volume-xmark" id="soundIcon"></i>
+        <span>SFX OFF</span>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="main-header" id="mainHeader">
+        <div class="logo">
+            <a href="#home">ADITYA<span>FLIX</span></a>
+        </div>
+        <nav class="nav-links">
+            <a href="#home" class="active"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="#projects"><i class="fa-solid fa-clapperboard"></i> Browse Projects</a>
+            <a href="#mission-control"><i class="fa-solid fa-terminal"></i> Mission Control</a>
+            <a href="#skills"><i class="fa-solid fa-tags"></i> Browse Genres</a>
+            <a href="#uplink" class="nav-btn"><i class="fa-solid fa-satellite-dish"></i> Establish Uplink</a>
+        </nav>
+        <div class="header-actions">
+            <button class="icon-btn search-trigger" title="Search Database"><i class="fa-solid fa-magnifying-glass"></i></button>
+            <div class="profile-avatar" id="profileAvatar" title="User Profile">
+                <span>A</span>
+                <div class="profile-tooltip">
+                    <p>Aditya Wankhede</p>
+                    <small>CS / IT Student</small>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Canvas for Sci-Fi Background Particles -->
+    <canvas id="particleCanvas" class="particle-background"></canvas>
+
+    <main>
+        <!-- Hero Section: Cinematic Banner -->
+        <section id="home" class="hero-banner">
+            <div class="hero-backdrop"></div>
+            <div class="hero-content">
+                <div class="hero-badge"><i class="fa-solid fa-award"></i> ORIGINAL PORTFOLIO</div>
+                <h1 class="hero-title">ADITYA WANKHEDE</h1>
+                <div class="hero-metadata">
+                    <span class="match-score">99% Match</span>
+                    <span class="meta-year">2027</span>
+                    <span class="meta-rating">RATED A</span>
+                    <span class="meta-duration">3rd Year</span>
+                    <span class="meta-quality">Ultra 4K</span>
+                </div>
+                <p class="hero-synopsis">
+                    Armed with a passion for unlocking database secrets and transforming raw digital noise into clear, actionable business intelligence. An aspiring Data Scientist and Computer Science major skilled in Python, SQL, Power BI, and interactive analytics reporting.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#mission-control" class="btn btn-primary" id="btnPlay"><i class="fa-solid fa-play"></i> Play Portfolio</a>
+                    <button class="btn btn-secondary" id="btnMoreInfo"><i class="fa-solid fa-circle-info"></i> More Info</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section: Netflix Slider -->
+        <section id="projects" class="projects-section">
+            <h2 class="section-title">Trending Now — My Core Projects</h2>
+            <div class="slider-wrapper">
+                <button class="slider-arrow arrow-left" id="arrowLeft" aria-label="Scroll left"><i class="fa-solid fa-chevron-left"></i></button>
+                <div class="projects-slider" id="projectsSlider">
+                    <!-- Project Card 1: Sales Analysis -->
+                    <article class="project-card" data-project="sales-dashboard">
+                        <div class="card-cover poster-insight">
+                            <div class="poster-overlay">
+                                <i class="fa-solid fa-chart-line poster-icon"></i>
+                                <h3>THE INSIGHT ENGINE</h3>
+                                <p>Sales Data Analysis</p>
+                            </div>
+                        </div>
+                        <div class="card-hover-details">
+                            <div class="hover-media poster-insight-mini"></div>
+                            <div class="hover-body">
+                                <div class="hover-meta">
+                                    <span class="match-score">98% Match</span>
+                                    <span class="card-tag">Power BI • Excel</span>
+                                </div>
+                                <h4 class="hover-title">The Insight Engine</h4>
+                                <ul class="hover-bullets">
+                                    <li>Analyzed sales datasets to map consumer behavior and seasonal trends</li>
+                                    <li>Created dynamic, clean Power BI dashboard reporting systems</li>
+                                    <li>Engineered custom KPIs and pipeline analysis for revenue forecasting</li>
+                                </ul>
+                                <button class="btn-card-action" onclick="openProjectModal('sales-dashboard')"><i class="fa-solid fa-magnifying-glass-chart"></i> View Logs</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 2: Student Database Analysis -->
+                    <article class="project-card" data-project="student-db">
+                        <div class="card-cover poster-database">
+                            <div class="poster-overlay">
+                                <i class="fa-solid fa-database poster-icon"></i>
+                                <h3>THE QUERY MATRIX</h3>
+                                <p>Student DB Analytics</p>
+                            </div>
+                        </div>
+                        <div class="card-hover-details">
+                            <div class="hover-media poster-database-mini"></div>
+                            <div class="hover-body">
+                                <div class="hover-meta">
+                                    <span class="match-score">96% Match</span>
+                                    <span class="card-tag">MySQL • relational DB</span>
+                                </div>
+                                <h4 class="hover-title">The Query Matrix</h4>
+                                <ul class="hover-bullets">
+                                    <li>Structured SQL relational schema for academic database tracking</li>
+                                    <li>Engineered subqueries, multi-table joins, and aggregations</li>
+                                    <li>Optimized query speeds to compile student performance reporting</li>
+                                </ul>
+                                <button class="btn-card-action" onclick="openProjectModal('student-db')"><i class="fa-solid fa-magnifying-glass-chart"></i> View Logs</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 3: Python Data Analytics -->
+                    <article class="project-card" data-project="python-analytics">
+                        <div class="card-cover poster-python">
+                            <div class="poster-overlay">
+                                <i class="fa-brands fa-python poster-icon"></i>
+                                <h3>CODE CONVERGENCE</h3>
+                                <p>Python Data Practice</p>
+                            </div>
+                        </div>
+                        <div class="card-hover-details">
+                            <div class="hover-media poster-python-mini"></div>
+                            <div class="hover-body">
+                                <div class="hover-meta">
+                                    <span class="match-score">97% Match</span>
+                                    <span class="card-tag">Python • Pandas</span>
+                                </div>
+                                <h4 class="hover-title">Code Convergence</h4>
+                                <ul class="hover-bullets">
+                                    <li>Explored pandas and numpy for data cleansing and preprocessing</li>
+                                    <li>Built custom statistical visualization tools and trends scripts</li>
+                                    <li>automated extraction pipelines on massive raw tabular datasets</li>
+                                </ul>
+                                <button class="btn-card-action" onclick="openProjectModal('python-analytics')"><i class="fa-solid fa-magnifying-glass-chart"></i> View Logs</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project Card 4: Self-Learning Projects -->
+                    <article class="project-card" data-project="self-learning">
+                        <div class="card-cover poster-learning">
+                            <div class="poster-overlay">
+                                <i class="fa-solid fa-satellite poster-icon"></i>
+                                <h3>DATA ODYSSEY</h3>
+                                <p>Self-Learning Journey</p>
+                            </div>
+                        </div>
+                        <div class="card-hover-details">
+                            <div class="hover-media poster-learning-mini"></div>
+                            <div class="hover-body">
+                                <div class="hover-meta">
+                                    <span class="match-score">99% Match</span>
+                                    <span class="card-tag">Tableau • Data Science</span>
+                                </div>
+                                <h4 class="hover-title">Data Odyssey</h4>
+                                <ul class="hover-bullets">
+                                    <li>Actively practicing advanced telemetry dashboards & regression modeling</li>
+                                    <li>Studying data manipulation algorithms and visual communication styles</li>
+                                    <li>Improving critical problem-solving skills via competitive datasets</li>
+                                </ul>
+                                <button class="btn-card-action" onclick="openProjectModal('self-learning')"><i class="fa-solid fa-magnifying-glass-chart"></i> View Logs</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <button class="slider-arrow arrow-right" id="arrowRight" aria-label="Scroll right"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </section>
+
+        <!-- Mission Control: Interactive SQL Console & Skills Telemetry -->
+        <section id="mission-control" class="mission-control-section">
+            <div class="section-header-centered">
+                <div class="sci-fi-decor-line"></div>
+                <h2 class="section-title"><i class="fa-solid fa-terminal"></i> MISSION CONTROL: DATA OPERATIONS</h2>
+                <p class="section-subtitle">Real-time analytical telemetry & query diagnostics</p>
+            </div>
+            
+            <div class="dashboard-grid">
+                <!-- Left Panel: Interactive SQL Console -->
+                <div class="dashboard-panel panel-terminal">
+                    <div class="panel-header">
+                        <div class="console-lights">
+                            <span class="light red"></span>
+                            <span class="light yellow"></span>
+                            <span class="light green"></span>
+                        </div>
+                        <div class="console-title"><i class="fa-solid fa-database"></i> SQL TERMINAL V1.0 - aditya_db</div>
+                        <div class="console-status"><span class="pulse-dot"></span> SECURE LINK ONLINE</div>
+                    </div>
+                    <div class="panel-body console-body">
+                        <div class="terminal-intro">
+                            <p>=== ADITYA WANKHEDE DATA TERMINAL MODULE ===</p>
+                            <p>Systems active. Query client ready. Use buttons below to fast-track requests or type queries directly.</p>
+                        </div>
+                        <div class="terminal-output" id="terminalOutput">
+                            <div class="terminal-row">
+                                <span class="prompt">aditya_db&gt;</span>
+                                <span class="command-typed">SELECT * FROM professional_summary;</span>
+                            </div>
+                            <div class="output-block text-glow">
+                                Third-year Computer Science/IT student with a strong interest in Data Analytics, Data Science, and Business Intelligence. Quick learner with analytical thinking, problem-solving, and dashboard creation experience.
+                            </div>
+                        </div>
+                        <div class="terminal-shortcuts">
+                            <span>Pre-compiled Scripts:</span>
+                            <div class="shortcut-buttons">
+                                <button onclick="runPredefinedQuery('skills')">SELECT * FROM skills;</button>
+                                <button onclick="runPredefinedQuery('certifications')">SELECT * FROM certifications;</button>
+                                <button onclick="runPredefinedQuery('experience')">SELECT * FROM experience;</button>
+                                <button onclick="runPredefinedQuery('contact')">SELECT * FROM coordinates;</button>
+                            </div>
+                        </div>
+                        <form class="terminal-input-container" id="terminalForm">
+                            <span class="prompt">aditya_db&gt;</span>
+                            <input type="text" id="terminalInput" class="terminal-input" placeholder="Type SQL query here (e.g. SELECT * FROM strengths;)" autocomplete="off">
+                            <button type="submit" class="terminal-submit-btn" title="Run Query"><i class="fa-solid fa-play"></i></button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Right Panel: Telemetry Charts -->
+                <div class="dashboard-panel panel-telemetry">
+                    <div class="panel-header">
+                        <div class="console-title"><i class="fa-solid fa-chart-simple"></i> SKILL TELEMETRY DISPLAY</div>
+                        <div class="chart-modes" id="chartModes">
+                            <button class="active" onclick="switchChartMode('tools')">Analytics Tools</button>
+                            <button onclick="switchChartMode('strengths')">Core Strengths</button>
+                        </div>
+                    </div>
+                    <div class="panel-body telemetry-body">
+                        <div class="chart-container">
+                            <canvas id="telemetryChart"></canvas>
+                        </div>
+                        <div class="telemetry-readout">
+                            <div class="readout-grid">
+                                <div class="readout-item">
+                                    <span class="readout-label">SYSTEM METRICS</span>
+                                    <span class="readout-val" id="telemetrySystemMetric">94.8%</span>
+                                </div>
+                                <div class="readout-item">
+                                    <span class="readout-label">CORE COMPILATION</span>
+                                    <span class="readout-val text-green" id="telemetryStatusVal">OPTIMAL</span>
+                                </div>
+                                <div class="readout-item">
+                                    <span class="readout-label">DATA PIPELINES</span>
+                                    <span class="readout-val text-cyan">ACTIVE</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section: Genres Grid -->
+        <section id="skills" class="skills-section">
+            <div class="section-header-centered">
+                <h2 class="section-title">Browse by Genre — Technical Capabilities</h2>
+                <p class="section-subtitle">Categorized clusters of core tech competencies</p>
+            </div>
+            <div class="genres-grid">
+                <!-- Genre: Programming -->
+                <div class="genre-cluster">
+                    <div class="genre-header">
+                        <i class="fa-solid fa-code text-red"></i>
+                        <h3>Sci-Fi Programming</h3>
+                    </div>
+                    <div class="genre-badges">
+                        <div class="skill-badge" data-desc="Extensively used for basic data analytics, cleaning datasets, preprocessing, and writing trend scripts.">
+                            <span class="badge-title">Python</span>
+                            <span class="badge-exp">Advanced</span>
+                        </div>
+                        <div class="skill-badge" data-desc="Highly skilled in writing subqueries, complex multi-table joins, aggregation, grouping, and report formatting.">
+                            <span class="badge-title">SQL</span>
+                            <span class="badge-exp">Advanced</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Genre: Visualization -->
+                <div class="genre-cluster">
+                    <div class="genre-header">
+                        <i class="fa-solid fa-circle-nodes text-cyan"></i>
+                        <h3>Data Visualization blockbusters</h3>
+                    </div>
+                    <div class="genre-badges">
+                        <div class="skill-badge" data-desc="Created dynamic dashboards, KPIs, parameters, and interactive charts for complex sales analytics tracking.">
+                            <span class="badge-title">Power BI</span>
+                            <span class="badge-exp">Intermediate</span>
+                        </div>
+                        <div class="skill-badge" data-desc="Experienced in structuring visual boards, filters, and story map telemetry for business intelligence reports.">
+                            <span class="badge-title">Tableau</span>
+                            <span class="badge-exp">Intermediate</span>
+                        </div>
+                        <div class="skill-badge" data-desc="Mastery over data cleaning, VLOOKUP, XLOOKUP, pivot tables, statistics modeling, and initial report preparation.">
+                            <span class="badge-title">MS Excel</span>
+                            <span class="badge-exp">Expert</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Genre: Database -->
+                <div class="genre-cluster">
+                    <div class="genre-header">
+                        <i class="fa-solid fa-server text-purple"></i>
+                        <h3>Database Classics</h3>
+                    </div>
+                    <div class="genre-badges">
+                        <div class="skill-badge" data-desc="Experienced in schema architecture, writing queries, optimizing table indices, and administering student records databases.">
+                            <span class="badge-title">MySQL</span>
+                            <span class="badge-exp">Advanced</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Genre: Concepts -->
+                <div class="genre-cluster">
+                    <div class="genre-header">
+                        <i class="fa-solid fa-brain text-glow"></i>
+                        <h3>Analytical Concepts</h3>
+                    </div>
+                    <div class="genre-badges">
+                        <div class="skill-badge" data-desc="Handling outliers, null values, and parsing structural inconsistencies within raw text and CSV records.">
+                            <span class="badge-title">Data Cleaning</span>
+                        </div>
+                        <div class="skill-badge" data-desc="Slicing, dicing, joining, and filtering datasets to derive customized mathematical statistics.">
+                            <span class="badge-title">Data Manipulation</span>
+                        </div>
+                        <div class="skill-badge" data-desc="Synthesizing trend patterns, anomalies, and compiling reports into clear business presentation maps.">
+                            <span class="badge-title">Business Insights</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Dynamic Skill Description Screen -->
+            <div class="skill-desc-console" id="skillDescConsole">
+                <div class="desc-header"><i class="fa-solid fa-circle-info"></i> BADGE TELEMETRY MODULE</div>
+                <div class="desc-body" id="skillDescBody">Hover over any technical capability badge above to compile its functional diagnostic logs here in real-time.</div>
+            </div>
+        </section>
+
+        <!-- Contact Section: Transmission Console -->
+        <section id="uplink" class="uplink-section">
+            <div class="uplink-container">
+                <div class="uplink-visuals">
+                    <div class="cyber-radar">
+                        <div class="radar-sweep"></div>
+                        <i class="fa-solid fa-satellite-dish radar-center"></i>
+                    </div>
+                    <h3>SECURE TRANSMISSION BAY</h3>
+                    <p class="transmission-status">UPLINK CODE: ADT-87669-ACTIVE</p>
+                    <div class="coordinates-info">
+                        <p><i class="fa-solid fa-envelope"></i> <strong>adiwankhede01@gmail.com</strong></p>
+                        <p><i class="fa-solid fa-phone"></i> <strong>+91 87669 47529</strong></p>
+                        <p><i class="fa-solid fa-location-dot"></i> <strong>Nagpur, Maharashtra, India</strong></p>
+                    </div>
+                </div>
+                <div class="uplink-form-panel">
+                    <h2 class="form-title">ESTABLISH SECURE LINK</h2>
+                    <p class="form-subtitle">Transmit your message directly to Aditya's tactical display</p>
+                    <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                        <div class="form-row-split">
+                            <div class="input-group">
+                                <label for="senderName">IDENTITY (NAME)</label>
+                                <input type="text" id="senderName" required placeholder="Enter name here..." autocomplete="name">
+                                <span class="input-line"></span>
+                            </div>
+                            <div class="input-group">
+                                <label for="senderEmail">TRANSMISSION COORDINATES (EMAIL)</label>
+                                <input type="email" id="senderEmail" required placeholder="your.coordinates@domain.com" autocomplete="email">
+                                <span class="input-line"></span>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="transmissionSubject">TRANSMISSION SIGNAL HEADER</label>
+                            <input type="text" id="transmissionSubject" required placeholder="Subject of transmission...">
+                            <span class="input-line"></span>
+                        </div>
+                        <div class="input-group">
+                            <label for="senderMessage">ENCRYPTED MESSAGE CONTENT</label>
+                            <textarea id="senderMessage" required rows="4" placeholder="Compile text here..."></textarea>
+                            <span class="input-line"></span>
+                        </div>
+                        <button type="submit" class="btn-uplink-submit" id="btnUplink">
+                            <span>TRANSMIT SIGNAL</span> <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                    <div class="transmission-terminal-log" id="transmissionTerminalLog" style="display: none;">
+                        <div class="terminal-log-header">
+                            <span>TRANSMISSION SYSTEM COMPILING...</span>
+                            <span class="blink-fast">● LIVE</span>
+                        </div>
+                        <div class="terminal-log-lines" id="terminalLogLines">
+                            <!-- Populated dynamically via script.js -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Detailed Project Log Modal -->
+    <div class="modal-backdrop" id="projectModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeProjectModal()">&times;</button>
+            <div class="modal-banner" id="modalBanner">
+                <div class="modal-banner-overlay">
+                    <div class="modal-badge"><i class="fa-solid fa-gears"></i> TECHNICAL LOGS</div>
+                    <h2 id="modalProjectTitle">PROJECT_TITLE</h2>
+                    <p id="modalProjectTags" class="card-tag">PROJECT_TAGS</p>
+                </div>
+            </div>
+            <div class="modal-body-content">
+                <div class="modal-main-details">
+                    <h3>SYSTEM BRIEF & CORE OBJECTIVES</h3>
+                    <p id="modalProjectDesc">PROJECT_DESC</p>
+                    
+                    <div class="modal-achievements-container">
+                        <h3>TACTICAL DATA MILESTONES & ANALYSIS OUTCOMES</h3>
+                        <ul id="modalProjectAchievements" class="modal-bullets">
+                            <!-- Dynamic -->
+                        </ul>
+                    </div>
+                </div>
+                <aside class="modal-sidebar">
+                    <div class="sidebar-block">
+                        <h4>PROJECT METADATA</h4>
+                        <p><strong>System Match:</strong> <span class="match-score" id="modalProjectMatch">98% Match</span></p>
+                        <p><strong>Primary Tools:</strong> <span id="modalProjectTools">Power BI, Excel</span></p>
+                        <p><strong>Database Source:</strong> <span id="modalProjectSource">Sales Datasets</span></p>
+                    </div>
+                    <div class="sidebar-block">
+                        <h4>TELEMETRY STATUS</h4>
+                        <div class="telemetry-bar-wrap">
+                            <span>Implementation</span>
+                            <div class="telemetry-bar"><div class="bar-fill" id="modalBarImpl" style="width: 100%;"></div></div>
+                        </div>
+                        <div class="telemetry-bar-wrap">
+                            <span>Optimization</span>
+                            <div class="telemetry-bar"><div class="bar-fill" id="modalBarOpt" style="width: 85%;"></div></div>
+                        </div>
+                        <div class="telemetry-bar-wrap">
+                            <span>Deployment</span>
+                            <div class="telemetry-bar"><div class="bar-fill" id="modalBarDeploy" style="width: 90%;"></div></div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <!-- More Info Personal Bio Modal -->
+    <div class="modal-backdrop" id="moreInfoModal">
+        <div class="modal-content info-modal-content">
+            <button class="modal-close" onclick="closeMoreInfoModal()">&times;</button>
+            <div class="modal-banner info-modal-banner">
+                <div class="modal-banner-overlay">
+                    <div class="modal-badge"><i class="fa-solid fa-user-astronaut"></i> BIOGRAPHICAL DOSSIER</div>
+                    <h2>ADITYA WANKHEDE</h2>
+                    <p class="card-tag">COMPUTER SCIENCE & INFORMATION TECHNOLOGY SPECIALIST</p>
+                </div>
+            </div>
+            <div class="modal-body-content">
+                <div class="modal-main-details">
+                    <h3>PROFESSIONAL SYNOPSIS</h3>
+                    <p>
+                        Currently pursuing a **Bachelor of Engineering (B.E.) / B.Tech in Computer Science & Information Technology** (2023 - 2027), currently in the 3rd year. Armed with high analytical thinking, team synergy, and attention to detail. 
+                    </p>
+                    <p>
+                        An aspiring Data Analyst and Business Intelligence professional passionate about analyzing structured datasets, engineering optimized SQL queries, and creating automated visual analytics dashboards. Experienced in bridging technical database layers with intuitive visual layers for direct business insight compilation.
+                    </p>
+                    
+                    <h3 style="margin-top: 25px;"><i class="fa-solid fa-graduation-cap"></i> EDUCATION CHRONOLOGY</h3>
+                    <div class="education-card">
+                        <div class="edu-header">
+                            <h4>B.E. / B.Tech in Computer Science / IT</h4>
+                            <span class="edu-date">2023 — 2027 (Third Year)</span>
+                        </div>
+                        <p class="edu-inst">Maharashtra College of Engineering (University affiliate), Maharashtra, India</p>
+                        <p class="edu-sub">Core curriculum: Relational Databases, Algorithmic Analysis, Data Structures, Business Analytics pipelines.</p>
+                    </div>
+
+                    <h3 style="margin-top: 25px;"><i class="fa-solid fa-award"></i> CERTIFICATIONS PROTOCOL</h3>
+                    <div class="certifications-list-grid">
+                        <div class="cert-item"><i class="fa-solid fa-award text-cyan"></i> Data Analytics Fundamentals</div>
+                        <div class="cert-item"><i class="fa-solid fa-award text-cyan"></i> SQL Basics</div>
+                        <div class="cert-item"><i class="fa-solid fa-award text-cyan"></i> Power BI Fundamentals</div>
+                        <div class="cert-item"><i class="fa-solid fa-award text-cyan"></i> Python for Beginners</div>
+                    </div>
+                </div>
+                <aside class="modal-sidebar">
+                    <div class="sidebar-block">
+                        <h4>TACTICAL METRICS</h4>
+                        <div class="radar-stat">
+                            <strong>Problem Solving:</strong> 90%
+                        </div>
+                        <div class="radar-stat">
+                            <strong>Analytical Thinking:</strong> 95%
+                        </div>
+                        <div class="radar-stat">
+                            <strong>Attention to Detail:</strong> 92%
+                        </div>
+                        <div class="radar-stat">
+                            <strong>Communication:</strong> 88%
+                        </div>
+                        <div class="radar-stat">
+                            <strong>Quick Learning:</strong> 96%
+                        </div>
+                    </div>
+                    <div class="sidebar-block coordinates-block">
+                        <h4>CHANNELS</h4>
+                        <p><i class="fa-solid fa-envelope"></i> adiwankhede01@gmail.com</p>
+                        <p><i class="fa-solid fa-phone"></i> +91-8766947529</p>
+                        <p><i class="fa-solid fa-map-location-dot"></i> Nagpur, Maharashtra</p>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-console">
+        <div class="footer-links">
+            <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn Profile"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+            <a href="mailto:adiwankhede01@gmail.com" aria-label="Email Coordinates"><i class="fa-solid fa-envelope"></i> Email</a>
+            <a href="tel:+918766947529" aria-label="Telephone Signal"><i class="fa-solid fa-phone"></i> Direct Call</a>
+        </div>
+        <p class="copyright">&copy; 2026 ADITYAFLIX Portfolio Inc. All telemetry and data analytics are classified under professional secure links.</p>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
